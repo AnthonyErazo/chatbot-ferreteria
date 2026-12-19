@@ -1,0 +1,43 @@
+{
+  "name": "chatbot-ferreteria",
+  "version": "1.0.0",
+  "description": "Chatbot con IA para atención al cliente de una ferretería en Messenger (OpenAI + MySQL + Qdrant)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node scripts/inicializar-db.js",
+    "vectores:indexar": "node scripts/indexar-vectores.js",
+    "setup": "npm run db:init && npm run vectores:indexar",
+    "chat": "node scripts/chat-consola.js",
+    "test": "node --test --import ./tests/preparar-entorno.js \"tests/unit/*.test.js\"",
+    "test:integracion": "node --test --test-concurrency=1 --import ./tests/preparar-integracion.js \"tests/integracion/*.test.js\"",
+    "escenarios": "node scripts/probar-escenarios.js"
+  },
+  "author": "Anthony Erazo",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.20.0",
+    "bullmq": "^6.7.15",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "mysql2": "^3.27.0",
+    "openai": "^7.77.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "overrides": {
+    "undici": "7.30.5"
+  }
+}
